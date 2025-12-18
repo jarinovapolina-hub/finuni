@@ -1,0 +1,36 @@
+# IDE
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# Maven
+target/
+.mvn/
+
+# Gradle
+.gradle/
+build/
+
+# OS
+.DS_Store
+
+# Environment variables
+.env
+*.env
+
+# Database files
+*.db
+*.sqlite
+
+# Logs
+*.log
+
+# Secrets and credentials
+application-*.yml
+application-*.properties
+
+# Backup files
+*~
+*.bak
+*.tmp
