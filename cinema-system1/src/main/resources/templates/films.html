@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/header :: head(${title})"></head>
+<body>
+<div th:replace="fragments/header :: navbar"></div>
+
+<div class="container mt-5">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2><i class="bi bi-collection-play me-2"></i>Афиша фильмов</h2>
+        </div>
+        <div class="col-md-4 text-end">
+            <div class="input-group">
+                <input type="text" class="form-control" placeholder="Поиск фильма..." id="filmSearch">
+                <button class="btn btn-outline-primary" type="button" id="searchBtn">
+                    <i class="bi bi-search"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Фильтры</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Жанр</label>
+                        <select class="form-select" id="genreFilter">
+                            <option value="">Все жанры</option>
+                            <option value="Фантастика">Фантастика</option>
+                            <option value="Триллер">Триллер</option>
+                            <option value="Мелодрама">Мелодрама</option>
+                            <option value="Детектив">Детектив</option>
+                            <option value="Комедия">Комедия</option>
+                            <option value="Боевик">Боевик</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Год выпуска</label>
+                        <select class="form-select" id="yearFilter">
+                            <option value="">Любой год</option>
+                            <option value="2025">2025</option>
+                            <option value="2024">2024</option>
+                            <option value="2023">2023</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Рейтинг</label>
+                        <select class="form-select" id="ratingFilter">
+                            <option value="">Любой рейтинг</option>
+                            <option value="4.5">От 4.5 и выше</option>
+                            <option value="4.0">От 4.0 и выше</option>
+                            <option value="3.5">От 3.5 и выше</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary w-100" id="applyFilmFilters">
+                        <i class="bi bi-funnel me-1"></i>Применить фильтры
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8 mb-3">
+            <div class="row row-cols-1 row-cols-md-2 g-4">
+                <div th:each="film : ${films}" class="col">
+                    <div class="card h-100 shadow-sm">
+                        <div class="position-relative">
+                            <img th:src="${film.posterUrl != null ? film.posterUrl : 'https://via.placeholder.com/400x600/343a40/ffffff?text=Постер+фильма'}"
+                                 class="card-img-top" alt="Постер фильма" style="height: 300px; object-fit: cover;">
+                            <div class="position-absolute top-0 end-0 m-2">
+                                <span class="badge bg-danger fs-6" th:text="${film.ageRestriction} + '+'"></span>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title mb-2" th:text="${film.title}"></h5>
+                            <div class="text-warning mb-2">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-half"></i>
+                                <span class="ms-1" th:text="${film.rating}"></span>
+                            </div>
+                            <p class="card-text text-muted mb-3" th:text="${film.genre} + ' | ' + ${film.releaseYear} + ' | ' + ${film.duration} + ' мин'"></p>
+                            <p class="card-text mb-3" th:text="${film.description != null ? (#strings.abbreviate(film.description, 100)) : 'Нет описания'}"></p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <a th:href="'/films/' + ${film.id}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-info-circle me-1"></i>Подробнее
+                                </a>
+                                <span class="badge bg-success">В прокате</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-warning text-dark">
+                    <h5 class="mb-0"><i class="bi bi-megaphone me-2"></i>Скоро в прокате</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3 col-sm-6 text-center">
+                            <img src="https://via.placeholder.com/200x300/343a40/ffffff?text=Скоро+1" class="img-fluid rounded mb-2" alt="Скоро в прокате">
+                            <h6>Тайный код древности</h6>
+                            <p class="text-muted small">Премьера: 15 января 2025</p>
+                        </div>
+                        <div class="col-md-3 col-sm-6 text-center">
+                            <img src="https://via.placeholder.com/200x300/343a40/ffffff?text=Скоро+2" class="img-fluid rounded mb-2" alt="Скоро в прокате">
+                            <h6>Последний герой</h6>
+                            <p class="text-muted small">Премьера: 22 января 2025</p>
+                        </div>
+                        <div class="col-md-3 col-sm-6 text-center">
+                            <img src="https://via.placeholder.com/200x300/343a40/ffffff?text=Скоро+3" class="img-fluid rounded mb-2" alt="Скоро в прокате">
+                            <h6>Бегущий по волнам</h6>
+                            <p class="text-muted small">Премьера: 29 января 2025</p>
+                        </div>
+                        <div class="col-md-3 col-sm-6 text-center">
+                            <img src="https://via.placeholder.com/200x300/343a40/ffffff?text=Скоро+4" class="img-fluid rounded mb-2" alt="Скоро в прокате">
+                            <h6>Звездные войны: Возрождение</h6>
+                            <p class="text-muted small">Премьера: 5 февраля 2025</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('searchBtn').addEventListener('click', function() {
+            const searchTerm = document.getElementById('filmSearch').value.trim();
+            if (searchTerm) {
+                alert('Поиск по запросу: ' + searchTerm);
+                // Здесь должна быть логика поиска
+            }
+        });
+
+        document.getElementById('applyFilmFilters').addEventListener('click', function() {
+            const genre = document.getElementById('genreFilter').value;
+            const year = document.getElementById('yearFilter').value;
+            const rating = document.getElementById('ratingFilter').value;
+
+            console.log('Применены фильтры фильмов:', { genre, year, rating });
+            alert('Фильтры применены! В реальном приложении здесь была бы логика фильтрации.');
+        });
+    });
+</script>
+</body>
+</html>

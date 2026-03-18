@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/header :: head(${title})"></head>
+<body>
+<div th:replace="fragments/header :: navbar"></div>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-4 mb-4">
+            <div class="card shadow-sm">
+                <img th:src="${film.posterUrl != null ? film.posterUrl : 'https://via.placeholder.com/400x600/343a40/ffffff?text=Постер+фильма'}"
+                     class="card-img-top" alt="Постер фильма" style="height: 500px; object-fit: cover;">
+                <div class="card-body text-center">
+                    <div class="text-warning mb-2">
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-half"></i>
+                        <span class="ms-1" th:text="${film.rating}"></span>
+                    </div>
+                    <span class="badge bg-danger fs-5 mb-3" th:text="${film.ageRestriction} + '+'"></span>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-primary">
+                            <i class="bi bi-ticket-perforated me-1"></i>Купить билет
+                        </button>
+                        <button class="btn btn-outline-secondary">
+                            <i class="bi bi-heart me-1"></i>Добавить в избранное
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8 mb-4">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h1 class="card-title mb-3" th:text="${film.title}"></h1>
+
+                    <div class="mb-3">
+                        <span class="badge bg-primary me-2" th:text="${film.genre}"></span>
+                        <span class="badge bg-secondary me-2" th:text="${film.releaseYear} + ' год'"></span>
+                        <span class="badge bg-success me-2" th:text="${film.duration} + ' мин'"></span>
+                    </div>
+
+                    <h4 class="mb-3">Описание</h4>
+                    <p class="lead mb-4" th:text="${film.description}"></p>
+
+                    <div class="row mb-4">
+                        <div class="col-md-6 mb-3">
+                            <h5>Режиссер</h5>
+                            <p th:text="${film.director}"></p>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h5>Страна</h5>
+                            <p>Россия</p>
+                        </div>
+                    </div>
+
+                    <div class="mb-4">
+                        <h5>Актеры</h5>
+                        <div class="d-flex flex-wrap gap-2">
+                            <span class="badge bg-light text-dark p-2 border">Иван Петров</span>
+                            <span class="badge bg-light text-dark p-2 border">Мария Сидорова</span>
+                            <span class="badge bg-light text-dark p-2 border">Алексей Козлов</span>
+                            <span class="badge bg-light text-dark p-2 border">Екатерина Новикова</span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <h5>Трейлер</h5>
+                            <div class="ratio ratio-16x9">
+                                <iframe src="https://www.youtube.com/embed/dQw4w9WgXcQ"
+                                        title="Трейлер фильма"
+                                        allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <h5>Сеансы сегодня</h5>
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-outline-primary">12:30 - Зал 1 IMAX</button>
+                                <button class="btn btn-outline-primary">15:45 - Зал 2 VIP</button>
+                                <button class="btn btn-outline-primary">19:00 - Зал 1 IMAX</button>
+                                <button class="btn btn-outline-primary">22:15 - Зал 3 Стандарт</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0"><i class="bi bi-camera-reels me-2"></i>Галерея кадров</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3 col-sm-6">
+                            <img src="https://via.placeholder.com/300x200/343a40/ffffff?text=Кадр+1" class="img-fluid rounded" alt="Кадр из фильма">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <img src="https://via.placeholder.com/300x200/343a40/ffffff?text=Кадр+2" class="img-fluid rounded" alt="Кадр из фильма">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <img src="https://via.placeholder.com/300x200/343a40/ffffff?text=Кадр+3" class="img-fluid rounded" alt="Кадр из фильма">
+                        </div>
+                        <div class="col-md-3 col-sm-6">
+                            <img src="https://via.placeholder.com/300x200/343a40/ffffff?text=Кадр+4" class="img-fluid rounded" alt="Кадр из фильма">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>

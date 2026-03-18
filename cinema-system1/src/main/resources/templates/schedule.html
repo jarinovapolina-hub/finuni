@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/header :: head(${title})"></head>
+<body>
+<div th:replace="fragments/header :: navbar"></div>
+
+<div class="container mt-4">
+    <div class="row mb-4">
+        <div class="col-md-8">
+            <h2>
+                <i class="bi bi-calendar-event me-2"></i>
+                <span th:text="'Расписание на ' + ${#temporals.format(today, 'dd MMMM yyyy')}"></span>
+            </h2>
+        </div>
+        <div class="col-md-4 text-end">
+            <div class="btn-group">
+                <a href="/schedule" class="btn btn-primary">
+                    <i class="bi bi-calendar-day me-1"></i>Сегодня
+                </a>
+                <a href="/schedule/tomorrow" class="btn btn-outline-primary">
+                    <i class="bi bi-calendar-plus me-1"></i>Завтра
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-4">
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Фильтры</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <label class="form-label">Жанр</label>
+                        <select class="form-select" id="genreFilter">
+                            <option value="">Все жанры</option>
+                            <option value="Фантастика">Фантастика</option>
+                            <option value="Триллер">Триллер</option>
+                            <option value="Мелодрама">Мелодрама</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Время сеанса</label>
+                        <select class="form-select" id="timeFilter">
+                            <option value="">Любое время</option>
+                            <option value="morning">Утро (до 12:00)</option>
+                            <option value="day">День (12:00-18:00)</option>
+                            <option value="evening">Вечер (18:00-23:00)</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Цена</label>
+                        <select class="form-select" id="priceFilter">
+                            <option value="">Любая цена</option>
+                            <option value="low">До 500 ₽</option>
+                            <option value="medium">500-700 ₽</option>
+                            <option value="high">От 700 ₽</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary w-100" id="applyFilters">
+                        <i class="bi bi-funnel me-1"></i>Применить фильтры
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-8 mb-3">
+            <div class="card h-100">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Сеансы сегодня</h5>
+                </div>
+                <div class="card-body">
+                    <div th:if="${films.empty}" class="alert alert-info">
+                        Сегодня сеансов нет. Посмотрите расписание на завтра.
+                    </div>
+
+                    <div th:each="film : ${films}" class="mb-4 pb-3 border-bottom">
+                        <div class="d-flex mb-3">
+                            <img th:src="${film.posterUrl != null ? film.posterUrl : 'https://via.placeholder.com/100x150/343a40/ffffff?text=Постер'}"
+                                 class="img-fluid rounded me-3" style="width: 100px; height: 150px; object-fit: cover;" alt="Постер фильма">
+                            <div>
+                                <h4 th:text="${film.title}" class="mb-1"></h4>
+                                <div class="text-warning mb-1">
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-fill"></i>
+                                    <i class="bi bi-star-half"></i>
+                                    <span class="ms-1" th:text="${film.rating}"></span>
+                                </div>
+                                <p class="text-muted mb-1" th:text="${film.genre} + ' | ' + ${film.duration} + ' мин | ' + ${film.ageRestriction} + '+'"></p>
+                                <a th:href="'/films/' + ${film.id}" class="btn btn-sm btn-outline-primary mt-2">Подробнее</a>
+                            </div>
+                        </div>
+
+                        <div class="row g-2 mt-2">
+                            <div th:each="session : ${film.sessions}" class="col-auto">
+                                <a th:href="'/booking/' + ${session.id}" class="btn btn-warning">
+                                    <small th:text="${#temporals.format(session.startTime, 'HH:mm')}"></small>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Популярные фильмы этой недели</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-3 col-sm-6 text-center">
+                            <img src="https://via.placeholder.com/200x300/6f42c1/ffffff?text=Популярный+1" class="img-fluid rounded mb-2" alt="Фильм">
+                            <h6>Путешествие на край Вселенной</h6>
+                            <p class="text-muted small">Самый кассовый фильм месяца</p>
+                        </div>
+                        <div class="col-md-3 col-sm-6 text-center">
+                            <img src="https://via.placeholder.com/200x300/dc3545/ffffff?text=Популярный+2" class="img-fluid rounded mb-2" alt="Фильм">
+                            <h6>Тайна заброшенного особняка</h6>
+                            <p class="text-muted small">Лучшие отзывы критиков</p>
+                        </div>
+                        <div class="col-md-3 col-sm-6 text-center">
+                            <img src="https://via.placeholder.com/200x300/ffc107/000000?text=Популярный+3" class="img-fluid rounded mb-2" alt="Фильм">
+                            <h6>Любовь в большом городе</h6>
+                            <p class="text-muted small">Самый романтичный фильм</p>
+                        </div>
+                        <div class="col-md-3 col-sm-6 text-center">
+                            <img src="https://via.placeholder.com/200x300/28a745/ffffff?text=Популярный+4" class="img-fluid rounded mb-2" alt="Фильм">
+                            <h6>Зимняя сказка</h6>
+                            <p class="text-muted small">Семейное приключение</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        document.getElementById('applyFilters').addEventListener('click', function() {
+            const genre = document.getElementById('genreFilter').value;
+            const time = document.getElementById('timeFilter').value;
+            const price = document.getElementById('priceFilter').value;
+
+            // Здесь можно добавить логику фильтрации сеансов
+            console.log('Применены фильтры:', { genre, time, price });
+
+            alert('Фильтры применены! В реальном приложении здесь была бы логика фильтрации.');
+        });
+    });
+</script>
+</body>
+</html>

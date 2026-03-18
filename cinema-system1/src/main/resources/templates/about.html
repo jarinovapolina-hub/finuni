@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="fragments/header :: head(${title})"></head>
+<body>
+<div th:replace="fragments/header :: navbar"></div>
+
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8 mx-auto">
+            <div class="card shadow-sm">
+                <div class="card-header bg-dark text-white text-center">
+                    <h2 class="mb-0">О кинотеатре "Орион"</h2>
+                </div>
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        <img src="https://images.unsplash.com/photo-1536440136628-849c177eafd3?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80"
+                             class="img-fluid rounded" alt="Кинотеатр" style="max-height: 400px; object-fit: cover;">
+                    </div>
+
+                    <h3 class="mb-4">История кинотеатра</h3>
+                    <p class="lead">Кинотеатр "Орион" был основан в 2010 году и с тех пор является одним из ведущих кинотеатров города. Мы постоянно развиваемся и внедряем новые технологии для обеспечения максимального комфорта наших зрителей.</p>
+
+                    <div class="row mt-5 mb-4">
+                        <div class="col-md-4 text-center mb-3">
+                            <div class="display-4 text-primary"><i class="bi bi-ticket-perforated"></i></div>
+                            <h4>15 лет опыта</h4>
+                            <p class="text-muted">Работаем для вас с 2010 года</p>
+                        </div>
+                        <div class="col-md-4 text-center mb-3">
+                            <div class="display-4 text-success"><i class="bi bi-people"></i></div>
+                            <h4>100 000+ зрителей</h4>
+                            <p class="text-muted">Доверяют нам каждый год</p>
+                        </div>
+                        <div class="col-md-4 text-center mb-3">
+                            <div class="display-4 text-danger"><i class="bi bi-film"></i></div>
+                            <h4>500+ фильмов</h4>
+                            <p class="text-muted">Показано за все время работы</p>
+                        </div>
+                    </div>
+
+                    <h3 class="mb-4">Наши залы</h3>
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-4">
+                            <div class="card h-100 border-primary">
+                                <div class="card-body">
+                                    <h5 class="card-title text-primary">Зал 1 IMAX</h5>
+                                    <p class="card-text">Самый большой зал с IMAX-проектором и атмосферным звуком. 150 мест с комфортабельными креслами.</p>
+                                    <div class="text-warning">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 border-success">
+                                <div class="card-body">
+                                    <h5 class="card-title text-success">Зал 2 VIP</h5>
+                                    <p class="card-text">Зал с комфортабельными креслами и обслуживанием на местах. 80 мест для истинных ценителей кино.</p>
+                                    <div class="text-warning">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-half"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100 border-info">
+                                <div class="card-body">
+                                    <h5 class="card-title text-info">Зал 3 Стандарт</h5>
+                                    <p class="card-text">Основной зал для массовых показов с отличной акустикой. 200 мест с удобными креслами.</p>
+                                    <div class="text-warning">
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star-fill"></i>
+                                        <i class="bi bi-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="mb-4">Контакты</h3>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="flex-shrink-0 me-3 mt-1">
+                                    <i class="bi bi-geo-alt fs-4 text-danger"></i>
+                                </div>
+                                <div>
+                                    <h5>Адрес</h5>
+                                    <p>г. Москва, ул. Кино, д. 15</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="flex-shrink-0 me-3 mt-1">
+                                    <i class="bi bi-telephone fs-4 text-success"></i>
+                                </div>
+                                <div>
+                                    <h5>Телефон</h5>
+                                    <p>+7 (495) 123-45-67</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-start">
+                                <div class="flex-shrink-0 me-3 mt-1">
+                                    <i class="bi bi-envelope fs-4 text-primary"></i>
+                                </div>
+                                <div>
+                                    <h5>Email</h5>
+                                    <p>info@cinema-orion.ru</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="flex-shrink-0 me-3 mt-1">
+                                    <i class="bi bi-clock fs-4 text-warning"></i>
+                                </div>
+                                <div>
+                                    <h5>Режим работы</h5>
+                                    <p>Ежедневно с 10:00 до 23:00</p>
+                                    <p class="text-muted small">Кассы работают до начала последнего сеанса</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-start mb-3">
+                                <div class="flex-shrink-0 me-3 mt-1">
+                                    <i class="bi bi-bus-front fs-4 text-info"></i>
+                                </div>
+                                <div>
+                                    <h5>Проезд</h5>
+                                    <p>Ст. метро "Кинотеатр" - 5 минут пешком</p>
+                                    <p class="text-muted small">Автобусы: 34, 56, 78 до остановки "Кино"</p>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-start">
+                                <div class="flex-shrink-0 me-3 mt-1">
+                                    <i class="bi bi-parking fs-4 text-secondary"></i>
+                                </div>
+                                <div>
+                                    <h5>Парковка</h5>
+                                    <p>Бесплатная парковка на 50 мест</p>
+                                    <p class="text-muted small">Работает с 9:00 до 00:00</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div th:replace="fragments/footer :: footer"></div>
+</body>
+</html>
